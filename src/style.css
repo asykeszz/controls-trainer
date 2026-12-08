@@ -1,0 +1,77 @@
+/* Phone portrait first. Wide screens show panel and schematic side by side. */
+:root {
+  --bg: #1b2026;
+  --card: #252c34;
+  --text: #e8ecef;
+  --muted: #9aa6b1;
+  --hl: #ffb300;
+  --warn: #ff7043;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; max-width: 1200px; margin-inline: auto; padding: 0 8px env(safe-area-inset-bottom); }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 2px; position: sticky; top: 0; background: var(--bg); z-index: 2; }
+.title { display: flex; flex-direction: column; line-height: 1.2; }
+.title span { color: var(--muted); font-size: 0.85rem; }
+.icon-btn { background: var(--card); border: 1px solid #3a444e; border-radius: 10px; padding: 8px 12px; min-height: 44px; }
+
+.views { display: grid; gap: 8px; }
+.view { background: var(--card); border-radius: 10px; padding: 4px; }
+.views[data-view='panel'] #schematic-view,
+.views[data-view='schematic'] #panel-view { display: none; }
+@media (min-width: 900px) {
+  .views { grid-template-columns: 1fr 1fr; }
+  .views .view { display: block !important; }
+  #view-toggle { display: none; }
+}
+
+.diagram { width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; }
+.diagram .term, .diagram .wire, .diagram .comp, .diagram .wire-tag { cursor: pointer; }
+.diagram .hit { pointer-events: all; }
+.diagram text { font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+.diagram text:not([text-anchor]) { text-anchor: middle; }
+.diagram .tag { font-size: 11px; font-weight: 700; fill: #263238; }
+.diagram .mk { font-size: 9px; fill: #263238; font-weight: 600; }
+.diagram .mk.small { font-size: 7.5px; }
+.diagram .wn { font-size: 7.5px; font-weight: 700; fill: #111; }
+.diagram .sx { font-size: 12px; fill: #1a1a1a; }
+.diagram .sx.tiny { font-size: 9.5px; }
+.diagram .sx.tagtext { font-weight: 700; font-size: 12px; }
+.diagram .sx.state { fill: #c62828; font-weight: 700; }
+.diagram .sx.lineno { fill: #777; }
+.diagram .sx.wnum { font-weight: 700; }
+.diagram .hl-box { fill: none; stroke: var(--hl); stroke-width: 3; stroke-dasharray: 6 3; }
+.diagram .term:hover circle:first-child { stroke: var(--hl); stroke-width: 2; }
+
+.info { background: var(--card); border-radius: 10px; padding: 8px 12px; margin-top: 8px; min-height: 56px; }
+.info p { margin: 4px 0; }
+.info .hint, .muted { color: var(--muted); font-size: 0.9rem; }
+.info .route { font-size: 0.9rem; }
+.info .action { margin-top: 6px; background: #37474f; border: 1px solid #546e7a; border-radius: 8px; padding: 8px 14px; min-height: 44px; }
+
+.meter { background: #ffcc00; color: #111; border-radius: 16px; padding: 10px; margin-top: 8px; }
+.meter .display { background: #c5d4b8; border: 3px solid #333; border-radius: 8px; padding: 6px 10px; display: grid; grid-template-columns: 1fr auto; align-items: end; }
+.meter .display.warn { box-shadow: 0 0 0 3px var(--warn); }
+.meter .mode-name { grid-column: 1 / -1; font-size: 0.75rem; font-weight: 700; color: #33402b; }
+.meter .digits { font: 700 2.4rem/1.1 'Consolas', 'Courier New', monospace; }
+.meter .unit { font-size: 1.1rem; margin-left: 6px; }
+.meter .beep-icon { font-weight: 700; opacity: 0.2; }
+.meter .beep-icon.on { opacity: 1; color: #b71c1c; }
+.meter .warnings p { background: #3e2723; color: #ffccbc; border-radius: 8px; padding: 6px 8px; margin: 6px 0 0; font-size: 0.85rem; }
+.meter .modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+.meter .modes button { background: #333; color: #fff; border: 0; border-radius: 8px; min-height: 44px; font-weight: 700; }
+.meter .modes button.active { background: #111; outline: 3px solid #fff; }
+.meter .leads { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.meter .lead { background: #fff8d6; border: 2px solid #8a7400; border-radius: 8px; padding: 6px; text-align: left; font-size: 0.8rem; font-weight: 700; min-height: 44px; }
+.meter .lead.active { border-color: #111; box-shadow: 0 0 0 2px #111; }
+.meter .lead .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.meter .lead.red .dot { background: #e53935; }
+.meter .lead.black .dot { background: #222; }
+.meter .lead .where { display: block; font-weight: 400; color: #444; }
+.meter .clear { grid-column: 1 / -1; background: transparent; border: 1px solid #8a7400; border-radius: 8px; min-height: 36px; }
+
+.disclaimer { color: var(--muted); font-size: 0.75rem; text-align: center; padding: 12px 4px 20px; }

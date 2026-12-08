@@ -1,0 +1,383 @@
+{
+  "id": "level01",
+  "title": "Level 1: Meter basics. 120 VAC feed, breaker, 24 VDC supply, pilot light",
+  "notes": [
+    "Wire colors follow the NFPA 79 scheme as described by secondary sources: black = ungrounded AC power, red = ungrounded AC control, white = grounded AC (neutral), blue = ungrounded DC control, white with blue stripe = grounded DC control. VERIFY against the current NFPA 79 text (section 13.2).",
+    "Sources consulted: https://www.iewc.com/resources/technical-guide/control-panel-wiring-color-codes-and-standards , https://blog.isa.org/standard-nfpa-wire-colors",
+    "Wire numbers here are a simple teaching convention (100s = AC, 200s = DC, 0V = DC common). Shops number wires many different ways."
+  ],
+  "components": [
+    {
+      "id": "FEED",
+      "type": "supply_feed",
+      "name": "Incoming 120 VAC feed",
+      "terminals": [
+        "L1",
+        "N"
+      ],
+      "params": {
+        "volts": 120,
+        "hz": 60,
+        "phaseDeg": 0,
+        "ohmsWhenDead": 0.05
+      }
+    },
+    {
+      "id": "CB1",
+      "type": "breaker",
+      "name": "Circuit breaker, 1-pole",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "params": {
+        "contactOhms": 0.002
+      },
+      "initialState": {
+        "closed": true
+      }
+    },
+    {
+      "id": "PS1",
+      "type": "dc_power_supply",
+      "name": "24 VDC power supply",
+      "terminals": [
+        "L",
+        "N",
+        "+",
+        "-"
+      ],
+      "params": {
+        "outputVolts": 24,
+        "minInputVrms": 85,
+        "maxInputVrms": 264,
+        "inputOhms": 2400,
+        "offOutputOhms": 10000,
+        "ohmsInputDead": 1000000,
+        "_verify": "85-264 VAC is a common universal input range; check the actual supply's datasheet. inputOhms, offOutputOhms and ohmsInputDead are modelling placeholders."
+      }
+    },
+    {
+      "id": "TB1",
+      "type": "terminal_block",
+      "name": "Terminal block, 24 VDC to door",
+      "terminals": [
+        "1",
+        "2"
+      ],
+      "params": {}
+    },
+    {
+      "id": "PL1",
+      "type": "pilot_light",
+      "name": "Pilot light, green, 24 VDC (door)",
+      "terminals": [
+        "X1",
+        "X2"
+      ],
+      "params": {
+        "ratedVolts": 24,
+        "ohms": 1200,
+        "color": "green",
+        "legend": "CONTROL POWER ON",
+        "_verify": "1200 ohms (20 mA at 24 V) is a typical-order placeholder for an LED pilot light; check a datasheet."
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "number": "L1",
+      "from": "FEED.L1",
+      "to": "CB1.1",
+      "color": "black"
+    },
+    {
+      "id": "w2",
+      "number": "N",
+      "from": "FEED.N",
+      "to": "PS1.N",
+      "color": "white"
+    },
+    {
+      "id": "w3",
+      "number": "101",
+      "from": "CB1.2",
+      "to": "PS1.L",
+      "color": "red"
+    },
+    {
+      "id": "w4",
+      "number": "201",
+      "from": "PS1.+",
+      "to": "TB1.1",
+      "color": "blue"
+    },
+    {
+      "id": "w5",
+      "number": "0V",
+      "from": "PS1.-",
+      "to": "TB1.2",
+      "color": "white-blue"
+    },
+    {
+      "id": "w6",
+      "number": "201",
+      "from": "TB1.1",
+      "to": "PL1.X1",
+      "color": "blue"
+    },
+    {
+      "id": "w7",
+      "number": "0V",
+      "from": "TB1.2",
+      "to": "PL1.X2",
+      "color": "white-blue"
+    }
+  ],
+  "panel": {
+    "viewBox": [0, 0, 400, 520],
+    "backplate": {
+      "x": 8,
+      "y": 8,
+      "w": 384,
+      "h": 354
+    },
+    "ducts": [
+      {
+        "x": 20,
+        "y": 18,
+        "w": 358,
+        "h": 26
+      },
+      {
+        "x": 20,
+        "y": 166,
+        "w": 330,
+        "h": 28
+      },
+      {
+        "x": 20,
+        "y": 316,
+        "w": 330,
+        "h": 26
+      },
+      {
+        "x": 350,
+        "y": 18,
+        "w": 28,
+        "h": 324
+      }
+    ],
+    "rails": [
+      {
+        "x1": 30,
+        "x2": 300,
+        "y": 103
+      },
+      {
+        "x1": 30,
+        "x2": 330,
+        "y": 256
+      }
+    ],
+    "door": {
+      "x": 8,
+      "y": 378,
+      "w": 384,
+      "h": 134,
+      "label": "DOOR (inside view)"
+    },
+    "fieldCable": {
+      "label": "FIELD FEED 120 VAC",
+      "y": 156
+    },
+    "components": {
+      "FEED": {
+        "x": 40,
+        "y": 58,
+        "w": 50,
+        "h": 90,
+        "terminals": {
+          "L1": [[51, 70], [51, 136]],
+          "N": [[77, 70], [77, 136]]
+        }
+      },
+      "CB1": {
+        "x": 110,
+        "y": 58,
+        "w": 36,
+        "h": 90,
+        "terminals": {
+          "1": [[128, 70]],
+          "2": [[128, 136]]
+        }
+      },
+      "PS1": {
+        "x": 40,
+        "y": 208,
+        "w": 160,
+        "h": 94,
+        "terminals": {
+          "L": [[60, 222]],
+          "N": [[84, 222]],
+          "+": [[140, 290]],
+          "-": [[170, 290]]
+        }
+      },
+      "TB1": {
+        "x": 250,
+        "y": 208,
+        "w": 56,
+        "h": 94,
+        "terminals": {
+          "1": [[262, 224], [262, 288]],
+          "2": [[286, 224], [286, 288]]
+        }
+      },
+      "PL1": {
+        "x": 150,
+        "y": 408,
+        "w": 100,
+        "h": 92,
+        "center": [200, 433],
+        "terminals": {
+          "X1": [[170, 480]],
+          "X2": [[230, 480]]
+        }
+      }
+    },
+    "wires": {
+      "w1": {
+        "fromScrew": 0,
+        "toScrew": 0,
+        "via": [[51, 28], [128, 28]]
+      },
+      "w2": {
+        "fromScrew": 0,
+        "toScrew": 0,
+        "via": [[77, 36], [364, 36], [364, 174], [84, 174]]
+      },
+      "w3": {
+        "fromScrew": 0,
+        "toScrew": 0,
+        "via": [[128, 182], [60, 182]]
+      },
+      "w4": {
+        "fromScrew": 0,
+        "toScrew": 1,
+        "via": [[140, 325], [262, 325]]
+      },
+      "w5": {
+        "fromScrew": 0,
+        "toScrew": 1,
+        "via": [[170, 333], [286, 333]]
+      },
+      "w6": {
+        "fromScrew": 0,
+        "toScrew": 0,
+        "via": [[262, 186], [358, 186], [358, 398], [170, 398]]
+      },
+      "w7": {
+        "fromScrew": 0,
+        "toScrew": 0,
+        "via": [[286, 190], [368, 190], [368, 405], [230, 405]]
+      }
+    }
+  },
+  "schematic": {
+    "viewBox": [0, 0, 400, 330],
+    "title": "120 VAC, 60 Hz",
+    "lineNumbers": [
+      {
+        "n": "1",
+        "y": 80
+      },
+      {
+        "n": "2",
+        "y": 190
+      },
+      {
+        "n": "3",
+        "y": 260
+      }
+    ],
+    "notes": [
+      {
+        "at": [50, 300],
+        "text": "+24 VDC (201)",
+        "anchor": "start"
+      },
+      {
+        "at": [350, 300],
+        "text": "0 V",
+        "anchor": "end"
+      },
+      {
+        "at": [200, 308],
+        "text": "PL1 is mounted on the door",
+        "anchor": "middle"
+      }
+    ],
+    "components": {
+      "FEED": {
+        "terminals": {
+          "L1": [50, 40],
+          "N": [350, 40]
+        }
+      },
+      "CB1": {
+        "terminals": {
+          "1": [110, 80],
+          "2": [150, 80]
+        },
+        "box": [102, 56, 56, 34]
+      },
+      "PS1": {
+        "terminals": {
+          "L": [200, 80],
+          "N": [300, 80],
+          "+": [225, 142],
+          "-": [275, 142]
+        },
+        "box": [200, 62, 100, 80]
+      },
+      "TB1": {
+        "terminals": {
+          "1": [100, 260],
+          "2": [300, 260]
+        }
+      },
+      "PL1": {
+        "terminals": {
+          "X1": [180, 260],
+          "X2": [220, 260]
+        },
+        "box": [172, 238, 56, 44]
+      }
+    },
+    "wires": {
+      "w1": {
+        "via": [[50, 80]]
+      },
+      "w2": {
+        "via": [[350, 80]]
+      },
+      "w3": {
+        "via": []
+      },
+      "w4": {
+        "via": [[225, 190], [50, 190], [50, 260]]
+      },
+      "w5": {
+        "via": [[275, 190], [350, 190], [350, 260]]
+      },
+      "w6": {
+        "via": []
+      },
+      "w7": {
+        "via": []
+      }
+    }
+  }
+}
